@@ -1,0 +1,24 @@
+.DS_Store
+
+# 建置產物
+build/
+.build/
+DerivedData/
+*.app/
+*.dSYM/
+*.dmg
+*.zip
+
+# Xcode 個人設定
+xcuserdata/
+*.xcuserstate
+
+# 私密設定與簽署資料
+.env
+.env.*
+!.env.example
+*.p12
+*.pfx
+*.p8
+*.mobileprovision
+*.provisionprofile
