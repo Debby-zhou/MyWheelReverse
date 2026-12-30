@@ -1,12 +1,11 @@
 # MyWheelReverse
-==============
 
 macOS 垂直滾輪方向調整工具。
 本說明依本套件附帶的 MyWheelReverse.swift（7058 bytes）撰寫。
 建置腳本不修改該 Swift 原始碼。
 
 ## 1. 實際功能
------------
+![demo](./Demo.png)
 - 監聽 scrollWheel 事件，只反轉垂直軸的 delta、fixed-point delta、point delta。
 - 只修改 scrollWheelEventIsContinuous == 0 的非連續滾動事件。
 - 不修改水平滾動軸。
@@ -22,19 +21,16 @@ macOS 垂直滾輪方向調整工具。
 本版沒有速度調整、裝置白名單、水平反轉、登入自動啟動或選單列控制功能。
 
 ## 2. 檔案
--------
 請將以下四個檔案放在同一個資料夾：
 
     MyWheelReverse.swift
     MyWheelReverse-logo.jpg
     build.command
-    README.txt
+    README.md
 
 圖示來源是提供的 1080 x 1080 JPG。建置時會轉成標準 iconset，再產生 AppIcon.icns。
-不必額外準備 AppIcon.icns，也不需要 Notch 的資源或建置腳本。
 
 ## 3. 系統與建置需求
------------------
 - 在 macOS 上建置；腳本設定產物最低系統版本為 macOS 12.0。
 - Apple Command Line Tools 或已選用開發工具的 Xcode，需能使用 xcrun swiftc。
 - 使用 macOS 的 sips、iconutil、plutil、codesign、ditto 等系統工具。
@@ -49,7 +45,6 @@ macOS 垂直滾輪方向調整工具。
 依系統指示安裝完成，再繼續建置。
 
 ## 4. 建置方法
------------
 在終端機輸入 cd 加空格，將專案資料夾拖入終端機，再按 Return。
 確認該資料夾中有上述四個檔案，執行：
 
@@ -73,7 +68,6 @@ macOS 垂直滾輪方向調整工具。
 腳本不使用 sudo、不修改 SIP、不自動授權、不下載第三方原始碼，也不會上傳 GitHub。
 
 ## 5. 版本與 Bundle ID
--------------------
 腳本預設：
 
     APP_VERSION=1.0.0
@@ -94,7 +88,6 @@ macOS 垂直滾輪方向調整工具。
 本套件不保證沿用既有 App 的輔助使用授權。
 
 ## 6. 安裝與使用
--------------
 1) 先結束正在執行的舊 MyWheelReverse。
 2) 將 dist/MyWheelReverse.app 移至 Applications，必要時取代舊版。
 3) 從 Applications 開啟這個固定位置的 App，避免誤開 dist 或 backup 副本。
@@ -111,7 +104,6 @@ macOS 垂直滾輪方向調整工具。
 系統權限屬敏感授權，請先檢查你信任的原始碼，再決定是否允許。
 
 ## 7. 原始碼的資料處理範圍
------------------------
 就本套件附帶的 Swift 原始碼而言：
 - event tap 的事件遮罩只有 scrollWheel，沒有要求鍵盤事件。
 - 沒有網路請求、遙測或輸入內容記錄的程式碼。
@@ -121,7 +113,6 @@ macOS 垂直滾輪方向調整工具。
 這些描述只適用於這一份原始碼，不是對未來修改版、所有驅動程式或整個作業系統的保證。
 
 ## 8. 簽署、公證與散布
--------------------
 預設 codesign --sign - 是本機 ad-hoc 簽署，不是 Developer ID 簽署，也沒有 Apple 公證。
 簽章驗證成功只代表該次簽章檢查成功，不代表通過 App Store 審查或 Gatekeeper 一定放行。
 這份腳本產生一般本機 App，沒有設定 App Sandbox，也不是 Mac App Store 專案。
@@ -135,8 +126,7 @@ macOS 垂直滾輪方向調整工具。
 請在 Release 說明真實標示版本、架構、測試環境與簽署／公證狀態。
 
 ## 9. 驗證狀態
-------------
 已檢查這份建置腳本的 Bash 語法、Info.plist 範本、圖示尺寸規劃與輸入檔案配置。
 套件中的 Swift 與 JPG 原檔未修改。
 製作環境不是 macOS，尚未實際執行 sips/iconutil、Swift 編譯、codesign 或滑鼠／權限測試。
-請在你的 Mac 完成建置並驗證後，再發布預先編譯的 App。
+請在你的 Mac 完成建置並驗證後，再發布預先編譯的 ｀｀App。
